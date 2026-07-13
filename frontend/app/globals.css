@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html.dark {
+  color-scheme: dark;
+  --hp-bg: #06070a;
+  --hp-bg-accent-1: rgba(29, 78, 216, 0.18);
+  --hp-bg-accent-2: rgba(125, 92, 255, 0.12);
+  --hp-text: #f8fafc;
+  --hp-text-secondary: #cbd5e1;
+  --hp-text-muted: #94a3b8;
+  --hp-text-faint: #64748b;
+  --hp-surface: rgba(255, 255, 255, 0.045);
+  --hp-surface-strong: rgba(0, 0, 0, 0.2);
+  --hp-surface-input: rgba(0, 0, 0, 0.3);
+  --hp-border: rgba(255, 255, 255, 0.1);
+  --hp-accent: #3b82f6;
+  --hp-accent-hover: #60a5fa;
+  --hp-accent-soft: rgba(59, 130, 246, 0.12);
+  --hp-accent-text: #bfdbfe;
+  --hp-success-soft: rgba(16, 185, 129, 0.12);
+  --hp-success-text: #a7f3d0;
+  --hp-warning-soft: rgba(245, 158, 11, 0.12);
+  --hp-warning-text: #fde68a;
+  --hp-shadow: rgba(30, 58, 138, 0.2);
+}
+
+html.light {
+  color-scheme: light;
+  --hp-bg: #f8fafc;
+  --hp-bg-accent-1: rgba(29, 78, 216, 0.1);
+  --hp-bg-accent-2: rgba(125, 92, 255, 0.08);
+  --hp-text: #0f172a;
+  --hp-text-secondary: #334155;
+  --hp-text-muted: #475569;
+  --hp-text-faint: #64748b;
+  --hp-surface: rgba(255, 255, 255, 0.92);
+  --hp-surface-strong: #f1f5f9;
+  --hp-surface-input: #ffffff;
+  --hp-border: rgba(15, 23, 42, 0.1);
+  --hp-accent: #2563eb;
+  --hp-accent-hover: #1d4ed8;
+  --hp-accent-soft: rgba(37, 99, 235, 0.1);
+  --hp-accent-text: #1d4ed8;
+  --hp-success-soft: rgba(16, 185, 129, 0.12);
+  --hp-success-text: #047857;
+  --hp-warning-soft: rgba(245, 158, 11, 0.15);
+  --hp-warning-text: #b45309;
+  --hp-shadow: rgba(15, 23, 42, 0.08);
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, var(--hp-bg-accent-1), transparent 30rem),
+    radial-gradient(circle at top right, var(--hp-bg-accent-2), transparent 28rem),
+    var(--hp-bg);
+  color: var(--hp-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@layer components {
+  .hp-page {
+    @apply mx-auto min-h-screen max-w-7xl px-6 py-8 text-hp-text lg:px-8;
+  }
+
+  .hp-nav {
+    @apply mb-10 flex items-center justify-between rounded-full border border-hp-border bg-hp-surface px-5 py-3 backdrop-blur;
+  }
+
+  .hp-panel {
+    @apply rounded-[2rem] border border-hp-border bg-hp-surface backdrop-blur;
+  }
+
+  .hp-panel-inner {
+    @apply rounded-[2rem] border border-hp-border bg-hp-surface p-6 backdrop-blur;
+  }
+
+  .hp-card {
+    @apply rounded-3xl border border-hp-border bg-hp-surface-strong;
+  }
+
+  .hp-card-sm {
+    @apply rounded-2xl border border-hp-border bg-hp-surface-strong;
+  }
+
+  .hp-input {
+    @apply w-full rounded-xl border border-hp-border bg-hp-surface-input px-3 py-2 text-sm text-hp-text outline-none transition placeholder:text-hp-faint focus:border-hp-accent focus:ring-2 focus:ring-hp-accent-soft;
+  }
+
+  .hp-btn-primary {
+    @apply inline-flex items-center justify-center rounded-2xl bg-hp-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-hp-accent-hover disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .hp-btn-secondary {
+    @apply inline-flex items-center justify-center rounded-2xl border border-hp-border bg-hp-surface-strong px-4 py-2.5 text-sm font-medium text-hp-text transition hover:bg-hp-surface;
+  }
+
+  .hp-badge-accent {
+    @apply rounded-full border border-hp-border bg-hp-accent-soft px-2.5 py-0.5 text-xs text-hp-accent-text;
+  }
+
+  .hp-badge-success {
+    @apply rounded-full border border-emerald-400/20 bg-hp-success-soft px-2.5 py-0.5 text-xs text-hp-success-text;
+  }
+
+  .hp-badge-warning {
+    @apply rounded-full border border-amber-400/20 bg-hp-warning-soft px-2.5 py-0.5 text-xs text-hp-warning-text;
+  }
+
+  .hp-label {
+    @apply text-xs uppercase tracking-[0.18em] text-hp-faint;
+  }
+
+  .hp-muted {
+    @apply text-sm text-hp-muted;
+  }
+}
