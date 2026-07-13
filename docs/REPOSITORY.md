@@ -140,6 +140,6 @@ Use when creating releases on GitHub.
 
 ## About SiliconRoots
 
-HirePilot is a flagship open-source project by [SiliconRoots](https://github.com/siliconroots) — building local-first developer tools with production-grade quality.
+HirePilot is an open-source project in the [SiliconRoots](https://github.com/siliconroots) ecosystem — building local-first developer tools with production-grade quality.
 
 MIT License. Free forever.

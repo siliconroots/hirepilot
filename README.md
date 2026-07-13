@@ -9,13 +9,11 @@
 </p>
 
 <p align="center">
-  Part of the <strong><a href="https://siliconroots.github.io">SiliconRoots</a></strong> Open Source Ecosystem · Open source under <a href="LICENSE">MIT License</a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/siliconroots/stackpilot"><strong>StackPilot</strong></a> ·
-  <a href="https://github.com/siliconroots/hirepilot"><strong>HirePilot</strong></a> ·
-  <a href="https://siliconroots.github.io"><strong>SiliconRoots Website</strong></a>
+  <strong>Part of the SiliconRoots Open Source Ecosystem</strong><br />
+  <a href="https://siliconroots.github.io">SiliconRoots Website</a> ·
+  <a href="https://github.com/siliconroots/stackpilot">StackPilot</a> ·
+  <a href="https://github.com/siliconroots/hirepilot">HirePilot</a> ·
+  <a href="https://siliconroots.github.io/products.html">Ecosystem Products</a>
 </p>
 
 <p align="center">
@@ -50,7 +48,7 @@
 
 ---
 
-**HirePilot** is a flagship open-source project from [SiliconRoots](https://github.com/siliconroots). It is not another job board, resume SaaS, or cloud career coach. It is a **local-first career operating system** — the kind of tool you run on your own machine, inspect in your own repo, and trust with the most sensitive document you have: your resume.
+**HirePilot** is an open-source project in the [SiliconRoots](https://github.com/siliconroots) ecosystem. It is not another job board, resume SaaS, or cloud career coach. It is a **local-first career operating system** — the kind of tool you run on your own machine, inspect in your own repo, and trust with the most sensitive document you have: your resume.
 
 No signup. No subscription. No vendor lock-in. **MIT License** — free to use, fork, and ship.
 

@@ -1,6 +1,6 @@
 # Contributing to HirePilot
 
-HirePilot is a flagship open-source project under the [SiliconRoots](https://github.com/siliconroots) organization. We care about craft — readable code, honest documentation, and features that respect user privacy.
+HirePilot is an open-source project under the [SiliconRoots](https://github.com/siliconroots) organization. We care about craft — readable code, honest documentation, and features that respect user privacy.
 
 **License:** All contributions are licensed under the [MIT License](LICENSE).
 
