@@ -44,12 +44,6 @@ Documentation for [HirePilot](https://github.com/siliconroots/hirepilot) — a l
 | [Repository Metadata](REPOSITORY.md) | GitHub description, topics, labels, social preview |
 | [Changelog](../CHANGELOG.md) | Release history |
 
-Regenerate placeholder images:
-
-```bash
-python3 scripts/generate_placeholder_assets.py
-```
-
 ---
 
 ## Contributing & governance

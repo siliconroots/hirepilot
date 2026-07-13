@@ -1,6 +1,8 @@
 # Image Asset Specifications
 
-Production-ready image specs for HirePilot marketing assets. Current files in `assets/images/` and `docs/images/` are **branded placeholders** — replace them before the public launch announcement.
+Production-ready image specs for HirePilot marketing assets.
+
+**Current status:** README screenshots in `assets/images/` are live product captures from the running app.
 
 All assets should follow SiliconRoots visual language: dark navy background, blue accent (`#3B82F6`), clean typography, premium SaaS aesthetic (think Supabase, Vercel, Linear).
 
@@ -137,8 +139,7 @@ All screenshots: dark theme, real product UI (not mockups), subtle browser chrom
 
 ## Generation tips (AI or design tools)
 
-0. **Quick placeholders:** run `python3 scripts/generate_placeholder_assets.py` from the repo root
-1. Capture real screenshots from `localhost:3000` running in Docker
+1. Capture screenshots from `localhost:3000` running in Docker (1440×900 viewport recommended)
 2. Use consistent 1440×900 viewport in browser dev tools
 3. Apply subtle outer shadow and rounded corners for README polish
 4. Optimize PNGs with `pngquant` or `optipng` (target < 500 KB each)

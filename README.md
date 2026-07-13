@@ -76,13 +76,13 @@ Most job search tools optimize for engagement. HirePilot optimizes for **evidenc
   <img src="assets/images/demo.gif" alt="HirePilot walkthrough: upload, profile, discovery, prepare" width="90%" />
 </p>
 
-*Placeholder animation showing the core loop. Record a real walkthrough and replace `assets/images/demo.gif` before the public launch. See [docs/IMAGE_ASSETS.md](docs/IMAGE_ASSETS.md).*
+*Screen recording assembled from live product captures.*
 
 ---
 
 ## Screenshots
 
-Each image below maps to a real product surface. Current files are **branded placeholders** — swap them with captures from `localhost:3000` when you are ready to announce.
+Each screenshot below was captured from the running app at `localhost:3000` with real profile and job data.
 
 ### Dashboard — Morning Briefing
 
@@ -304,7 +304,6 @@ hirepilot/
 │   ├── app/                    # Next.js App Router
 │   ├── components/             # UI components
 │   └── lib/                    # API client, utilities
-├── scripts/                    # Asset generation, tooling
 ├── data/                       # Local uploads (gitignored)
 ├── docker-compose.yml
 ├── .env.example

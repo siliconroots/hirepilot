@@ -34,7 +34,7 @@ HirePilot is an MIT-licensed open-source project maintained by [SiliconRoots](ht
 | **Job source reliability** | Hardening Indeed/Naukri Playwright selectors; LinkedIn rate-limit backoff |
 | **Application review UI** | Full-screen asset review before submission |
 | **Global coverage** | Expanded country/city catalog beyond India/US/UK/CA/DE/SG/AU |
-| **Production assets** | Replace placeholder README screenshots with real product captures |
+| **Production assets** | Real README screenshots in `assets/images/` |
 | **CI pipeline** | GitHub Actions for backend tests and Docker build verification |
 
 ---
