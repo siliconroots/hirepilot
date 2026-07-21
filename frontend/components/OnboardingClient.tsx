@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, Loader2, Sparkles, UploadCloud, FileText } from "lucide-react";
+import { ArrowRight, Loader2, Sparkles, FileText } from "lucide-react";
 import { confirmProfile, getLocationCatalog, getProfile, ParsedResume, runSearch, uploadResume } from "@/lib/api";
 import { LocationPreferencesFields, type LocationPreferencesValue } from "@/components/LocationPreferencesFields";
 import { SearchKeywordsField, initSearchKeywords } from "@/components/SearchKeywordsField";
+import { Logo } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { UploadZone } from "@/components/ui/UploadZone";
+import { Badge } from "@/components/ui/Badge";
 import { DISCOVERY_SOURCE_NAMES } from "@/lib/jobSources";
 import type { LocationCatalog } from "@/lib/locations";
 
@@ -211,12 +214,12 @@ export function OnboardingClient({ mode = "new" }: { mode?: "new" | "update" }) 
       try {
         const result = await runSearch();
         if (result.status === "queued") {
-          setDiscoveryNote("Discovery started in the background. Opening your dashboard...");
+          setDiscoveryNote("I'm searching in the background. Opening your workspace...");
         } else {
-          setDiscoveryNote("Discovery complete. Opening your dashboard...");
+          setDiscoveryNote("Search complete. Opening your workspace...");
         }
       } catch {
-        setDiscoveryNote("Profile saved. Background discovery is still running — opening your dashboard...");
+        setDiscoveryNote("Profile saved. I'm still searching — opening your workspace...");
       }
       setStage("done");
       window.setTimeout(() => {
@@ -233,13 +236,16 @@ export function OnboardingClient({ mode = "new" }: { mode?: "new" | "update" }) 
 
   return (
     <main className="hp-page max-w-6xl">
-      <div className="mb-6 flex justify-end">
+      <div className="mb-6 flex items-center justify-between gap-3">
+        <Logo variant="full" />
         <ThemeToggle />
       </div>
-      <section className="w-full rounded-[2.5rem] border border-hp-border bg-hp-surface p-6 shadow-2xl shadow-hp backdrop-blur lg:p-10">
-        <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/10 px-4 py-2 text-sm font-medium text-hp-accent-text">
-          <Sparkles className="h-4 w-4" />
-          SiliconRoots HirePilot
+      <section className="panel-raised w-full !p-6 shadow-hp lg:!p-10">
+        <div className="mb-8 inline-flex items-center gap-2">
+          <Badge variant="info" className="gap-1.5">
+            <Sparkles className="h-3.5 w-3.5" />
+            Guided setup
+          </Badge>
         </div>
 
         <StepIndicator currentStep={currentStep} />
@@ -247,42 +253,15 @@ export function OnboardingClient({ mode = "new" }: { mode?: "new" | "update" }) 
         {stage === "welcome" || stage === "uploading" ? (
           <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-center">
             <div>
-              <p className="text-sm font-medium text-hp-accent-text">Step 1 of 4</p>
-              <h1 className="mt-3 max-w-3xl text-5xl font-semibold tracking-[-0.06em] text-hp-text lg:text-6xl">
+              <p className="text-sm font-medium text-accent-light">Step 1 of 4</p>
+              <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
                 Upload your resume to begin.
               </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-hp-text-secondary">
-                HirePilot will parse your profile, then automatically search LinkedIn, Naukri, Indeed, Greenhouse, Lever, Ashby, and remote job boards for matching roles.
+              <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">
+                HirePilot parses your profile locally, then searches LinkedIn, Naukri, Indeed, Greenhouse, Lever, Ashby, and remote boards for matching roles.
               </p>
             </div>
-
-            <label
-              onDragOver={(event) => event.preventDefault()}
-              onDrop={(event) => {
-                event.preventDefault();
-                void handleFile(event.dataTransfer.files?.[0]);
-              }}
-              className="group flex min-h-80 cursor-pointer flex-col items-center justify-center rounded-[2rem] border border-dashed border-blue-300/30 bg-hp-surface-strong p-8 text-center transition hover:border-blue-300/70 hover:bg-blue-500/10"
-            >
-              {stage === "uploading" ? (
-                <Loader2 className="h-12 w-12 animate-spin text-hp-accent-text" />
-              ) : (
-                <UploadCloud className="h-14 w-14 text-hp-accent-text transition group-hover:scale-110" />
-              )}
-              <p className="mt-6 text-2xl font-semibold tracking-[-0.04em] text-hp-text">
-                {stage === "uploading" ? "Parsing your career story..." : "Drop your resume here"}
-              </p>
-              <p className="mt-3 max-w-sm text-sm leading-6 text-hp-muted">PDF, DOCX, TXT, and Markdown are supported.</p>
-              <span className="mt-6 inline-flex rounded-2xl bg-hp-accent px-5 py-3 text-sm font-semibold text-white">
-                Choose file
-              </span>
-              <input
-                type="file"
-                accept=".pdf,.docx,.txt,.md,.markdown"
-                className="hidden"
-                onChange={(event) => void handleFile(event.target.files?.[0])}
-              />
-            </label>
+            <UploadZone busy={stage === "uploading"} onFile={(file) => void handleFile(file)} className="min-h-80" />
           </div>
         ) : null}
 

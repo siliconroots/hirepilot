@@ -16,9 +16,9 @@ export function JobSourcePanel({ sources }: { sources: JobSourceStat[] }) {
     <section className="rounded-[2rem] border border-hp-border bg-hp-surface p-6 backdrop-blur">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-semibold tracking-[-0.03em]">Job Board Coverage</h2>
+          <h2 className="text-xl font-semibold tracking-[-0.03em]">Where I&apos;m looking</h2>
           <p className="mt-1 text-sm text-hp-muted">
-            HirePilot automatically searches {configured} sources for every user based on their parsed profile.
+            I quietly search {configured} boards based on your career profile — you don&apos;t need to check each one.
           </p>
         </div>
         <Sparkles className="h-5 w-5 shrink-0 text-hp-accent-text" />
@@ -30,7 +30,6 @@ export function JobSourcePanel({ sources }: { sources: JobSourceStat[] }) {
               <div>
                 <p className="font-medium text-hp-text">{source.label}</p>
                 <p className="mt-1 text-xs text-hp-faint">{source.website}</p>
-                <p className="mt-1 text-xs text-hp-accent-text/80">{source.category}</p>
               </div>
               <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${source.job_count > 0 ? "bg-hp-accent-soft text-hp-accent-text" : "bg-hp-surface text-hp-faint"}`}>
                 {source.job_count}
@@ -41,10 +40,10 @@ export function JobSourcePanel({ sources }: { sources: JobSourceStat[] }) {
       </div>
       {active.length > 0 ? (
         <p className="mt-4 text-sm text-hp-muted">
-          Jobs found from: {active.map((source) => source.label).join(", ")}.
+          Found roles on: {active.map((source) => source.label).join(", ")}.
         </p>
       ) : (
-        <p className="mt-4 text-sm text-hp-muted">No jobs indexed yet. Confirm your profile or run discovery to populate results.</p>
+        <p className="mt-4 text-sm text-hp-muted">I haven&apos;t indexed roles yet — confirm your profile and I&apos;ll start searching.</p>
       )}
     </section>
   );
@@ -99,7 +98,7 @@ export function JobCard({ job, onPrepared }: { job: Job; onPrepared?: (jobId: st
             ) : null}
             {hasPlaceholder ? <span className="hp-badge-warning">Needs regeneration</span> : null}
             {job.is_shortlisted ? (
-              <span className="hp-badge-success">Excellent match</span>
+              <span className="hp-badge-success">Strong fit</span>
             ) : job.match_score < 75 ? (
               <span className="hp-badge-warning">Low match</span>
             ) : null}
@@ -121,13 +120,13 @@ export function JobCard({ job, onPrepared }: { job: Job; onPrepared?: (jobId: st
       </div>
       <div className="mt-5 grid grid-cols-3 gap-3 text-xs text-hp-muted">
         <p>
-          Technical <span className="text-hp-text">{job.technical_match}%</span>
+          Skills fit <span className="text-hp-text">{job.technical_match}%</span>
         </p>
         <p>
-          Expected <span className="text-hp-text">{job.expected_salary_lpa ? `${job.expected_salary_lpa} LPA` : "Verify"}</span>
+          Salary <span className="text-hp-text">{job.expected_salary_lpa ? `${job.expected_salary_lpa} LPA` : "Verify"}</span>
         </p>
         <p>
-          Interview <span className="text-hp-text">{job.interview_probability}%</span>
+          Interview odds <span className="text-hp-text">{job.interview_probability}%</span>
         </p>
       </div>
       <CompanyOverviewPanel jobId={job.id} company={job.company} />
@@ -165,7 +164,7 @@ export function JobCard({ job, onPrepared }: { job: Job; onPrepared?: (jobId: st
               Prepared
             </>
           ) : (
-            "Prepare application"
+            "Prepare my application"
           )}
         </button>
       </div>

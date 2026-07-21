@@ -164,10 +164,11 @@ export function JobDiscoverySection({ initialJobs }: JobDiscoverySectionProps) {
         <div className="rounded-[2rem] border border-hp-border bg-hp-surface p-7 backdrop-blur">
           <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h2 className="text-2xl font-semibold tracking-[-0.04em]">Discovered Opportunities</h2>
+              <h2 className="text-2xl font-semibold tracking-[-0.04em]">Roles I found for you</h2>
               <p className="mt-1 text-sm text-hp-muted">
-                {jobs.length} jobs shown · {excellentJobs.length} excellent matches
-                {locationFiltersActive ? " (location filters active)" : ""}
+                {excellentJobs.length} worth a closer look
+                {jobs.length > excellentJobs.length ? ` · ${jobs.length} total` : ""}
+                {locationFiltersActive ? " · filtered by your locations" : ""}
               </p>
             </div>
             <DiscoveryControls catalog={catalog} currentJobCount={jobs.length} filters={filters} onJobsUpdated={setJobs} />
@@ -176,7 +177,7 @@ export function JobDiscoverySection({ initialJobs }: JobDiscoverySectionProps) {
           <div className="mb-6 flex flex-wrap gap-2">
             <TabButton
               active={activeTab === "excellent"}
-              label={`Excellent Matches (${excellentJobs.length})`}
+              label={`Worth your attention (${excellentJobs.length})`}
               onClick={() => {
                 setActiveTab("excellent");
                 setPage(1);
@@ -216,8 +217,8 @@ export function JobDiscoverySection({ initialJobs }: JobDiscoverySectionProps) {
             {visibleJobs.length === 0 ? (
               <p className="rounded-2xl border border-hp-border bg-hp-surface-strong py-12 text-center text-hp-muted">
                 {activeTab === "excellent"
-                  ? "No excellent matches in this view. Try All Jobs or run discovery again."
-                  : "No jobs in this view yet. Run discovery or clear location filters."}
+                  ? "Nothing in this list yet. Try All roles, or ask me to search again."
+                  : "No roles in this view yet. Search again or clear location filters."}
               </p>
             ) : (
               pagination.items.map((job) => <JobCard key={job.id} job={job} onPrepared={handleJobPrepared} />)

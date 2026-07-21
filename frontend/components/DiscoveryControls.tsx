@@ -26,7 +26,7 @@ export function DiscoveryControls({ catalog, currentJobCount = 0, filters, onJob
     try {
       const result = await runSearch();
       if (result.status === "queued") {
-        setMessage("Discovery started in the background. Updating job list...");
+        setMessage("I'm searching in the background. Updating your list...");
         const jobFilters = filters
           ? {
               home_country: filters.home_country,
@@ -42,13 +42,13 @@ export function DiscoveryControls({ catalog, currentJobCount = 0, filters, onJob
         const jobs = await waitForNewJobs(currentJobCount, jobFilters);
         onJobsUpdated?.(jobs);
         router.refresh();
-        setMessage(`Discovery finished. Found ${jobs.length} matching roles in your current filters.`);
+        setMessage(`Done. I found ${jobs.length} roles that match your preferences.`);
       } else {
-        setMessage(`Discovery finished. Found ${result.found} jobs (${result.shortlisted} shortlisted).`);
+        setMessage(`Done. Found ${result.found} roles (${result.shortlisted} worth a closer look).`);
         router.refresh();
       }
     } catch {
-      setMessage("Discovery failed. Check that backend and worker containers are running.");
+      setMessage("Search couldn't finish. Make sure HirePilot is running, then try again.");
     } finally {
       setRunning(false);
     }
@@ -56,14 +56,9 @@ export function DiscoveryControls({ catalog, currentJobCount = 0, filters, onJob
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <button
-        type="button"
-        onClick={() => void handleRunSearch()}
-        disabled={running}
-        className="hp-btn-primary gap-2"
-      >
+      <button type="button" onClick={() => void handleRunSearch()} disabled={running} className="hp-btn-primary gap-2">
         {running ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
-        {running ? "Searching all job boards..." : "Run discovery again"}
+        {running ? "Searching for you..." : "Search again"}
       </button>
       {message ? <p className="text-sm text-hp-muted">{message}</p> : null}
     </div>

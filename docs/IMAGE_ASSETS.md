@@ -1,10 +1,11 @@
 # Image Asset Specifications
 
-Production-ready image specs for HirePilot marketing assets.
+Production image specs for HirePilot. Assets follow the **SiliconRoots** visual language shared with StackPilot:
 
-**Current status:** README screenshots in `assets/images/` are live product captures from the running app.
-
-All assets should follow SiliconRoots visual language: dark navy background, blue accent (`#3B82F6`), clean typography, premium SaaS aesthetic (think Supabase, Vercel, Linear).
+- Surfaces: `#0a0e17` / `#0f1520` (dark) · `#f4f7fb` (light)
+- Accent: `#007BFF` / `#00C2FF`
+- Typography: Poppins + JetBrains Mono
+- Conversational AI surfaces — not ops StatCard dashboards
 
 ---
 
@@ -12,146 +13,64 @@ All assets should follow SiliconRoots visual language: dark navy background, blu
 
 | Token | Hex | Usage |
 |-------|-----|-------|
-| Background | `#080F23` | Primary dark background |
-| Surface | `#0F172A` | Cards, panels |
-| Accent | `#3B82F6` | Buttons, highlights, badges |
-| Accent light | `#93C5FD` | Labels, secondary emphasis |
-| Text | `#E2E8F0` | Primary text |
-| Muted | `#94A3B8` | Captions, hints |
-
-Typography: Inter, SF Pro, or similar geometric sans-serif.
+| Surface | `#0a0e17` | App background (dark) |
+| Raised | `#0f1520` | Cards / panels |
+| Accent | `#007BFF` | Primary actions |
+| Accent light | `#00C2FF` | Labels, highlights |
+| Text | `#f1f5f9` | Primary text (dark) |
+| Muted | `#9ca3af` | Secondary text |
 
 ---
 
-## Hero — `assets/images/hero.png`
+## Required assets (`assets/images/`)
 
-| Property | Value |
-|----------|-------|
-| **Purpose** | Primary README banner — first thing visitors see |
-| **Resolution** | 1600 × 900 px (16:9) |
-| **Format** | PNG, optimized for GitHub rendering |
-| **Style** | Dark gradient background, centered product mockup, subtle glow |
-| **Content** | HirePilot dashboard mockup showing morning briefing, match count, recommended job card. "SiliconRoots HirePilot" wordmark. Tagline: "Your Personal AI Career Operating System". MIT badge. |
-| **Where used** | Top of README.md |
+| File | Size | Notes |
+|------|------|-------|
+| `hero.png` | 1600×900 | README / website banner |
+| `social-preview.png` | 1280×640 | GitHub Open Graph |
+| `demo.gif` | ~1280×800 | Full workflow walkthrough |
+| `dashboard.png` | 1440×900 | Live AI briefing (dark) |
+| `dark-mode.png` | 1440×900 | Dark theme briefing |
+| `light-mode.png` | 1440×900 | Light theme briefing |
+| `resume-upload.png` | 1440×900 | Upload |
+| `onboarding.png` | 1440×900 | Guided setup |
+| `career-command-center.png` | 1440×900 | Command Center alias |
+| `career-profile.png` | 1440×900 | Career profile |
+| `job-discovery.png` | 1440×900 | Discovery |
+| `resume-intelligence.png` | 1440×900 | Evidence map |
+| `resume-tailoring.png` | 1440×900 | Tailoring |
+| `cover-letter-generation.png` | 1440×900 | Cover letter |
+| `company-intelligence.png` | 1440×900 | Company intel |
+| `salary-analysis.png` | 1440×900 | Salary fit |
+| `interview-preparation.png` | 1440×900 | Interview pack |
+| `application-tracker.png` | 1440×900 | Career Journey |
+| `career-timeline.png` | 1440×900 | Timeline alias |
+| `weekly-report.png` | 1440×900 | Weekly summary |
+| `settings.png` | 1440×900 | Settings |
 
----
-
-## Social preview — `assets/images/social-preview.png`
-
-| Property | Value |
-|----------|-------|
-| **Purpose** | GitHub Open Graph / social sharing card |
-| **Resolution** | 1280 × 640 px (2:1) |
-| **Format** | PNG |
-| **Style** | Bold title left-aligned, product screenshot right, dark gradient |
-| **Content** | "HirePilot" large title, "Local-first AI Career OS" subtitle, MIT License badge, minimal UI chrome screenshot |
-| **Where used** | GitHub repo social preview settings |
-
----
-
-## Demo — `assets/images/demo.gif`
-
-| Property | Value |
-|----------|-------|
-| **Purpose** | Animated product walkthrough |
-| **Resolution** | 1280 × 720 px |
-| **Format** | GIF or MP4 (convert to GIF for README) |
-| **Duration** | 15–30 seconds, looped |
-| **Style** | Screen recording with subtle cursor, no watermark |
-| **Content** | Upload resume → review profile → set keywords → run discovery → view scored jobs → open tailored resume |
-| **Where used** | README Demo section |
+Compatibility aliases also exist: `company-research.png`, `tailored-resume.png`, `salary-intelligence.png`, `career-knowledge-graph.png`, `career-memory.png`.
 
 ---
 
-## Screenshots (1440 × 900 px each)
+## Generation
 
-All screenshots: dark theme, real product UI (not mockups), subtle browser chrome optional.
+```bash
+# HTML product surfaces + compose hero/social/demo + website sync
+python3 scripts/marketing-shots/generate.py
 
-### `dashboard.png`
+# Optional: overlay live Command Center from running app
+cd frontend && npm run build && npm start
+# chrome headless → assets/images/dashboard.png (and dark-mode / career-command-center)
+```
 
-**Shows:** Morning briefing header, excellent match count, recommended application card, job source stats panel.
-**Caption:** Daily career briefing with match scores and next actions.
-
-### `onboarding.png`
-
-**Shows:** Four-step stepper (Upload → Review → Discover → Dashboard), split layout.
-**Caption:** Guided onboarding from resume to first discovery run.
-
-### `resume-upload.png`
-
-**Shows:** Drag-and-drop upload zone, supported format badges (PDF, DOCX, TXT, MD).
-**Caption:** Resume upload with instant parsing.
-
-### `career-command-center.png`
-
-**Shows:** "What should I do today?" panel, salary and interview probability cards.
-**Caption:** Strategic daily recommendations.
-
-### `job-discovery.png`
-
-**Shows:** Job cards with source labels ("via LinkedIn Jobs"), location filter sidebar, keyword chips.
-**Caption:** Multi-source discovery with filters and keywords.
-
-### `resume-intelligence.png`
-
-**Shows:** Evidence report mapping requirements to resume skills with confidence %.
-**Caption:** Evidence-backed resume intelligence.
-
-### `company-research.png`
-
-**Shows:** Company overview, tech stack, funding, interview process sections.
-**Caption:** Local company intelligence per shortlisted role.
-
-### `interview-preparation.png`
-
-**Shows:** Generated interview questions and talking points for a specific role.
-**Caption:** Role-specific interview preparation packs.
-
-### `tailored-resume.png`
-
-**Shows:** Side-by-side or tabbed view of base resume vs. tailored variant for a job.
-**Caption:** Job-specific resume tailoring output.
-
-### `application-dashboard.png`
-
-**Shows:** Kanban pipeline — Wishlist through Offer columns with a job card in Wishlist.
-**Caption:** Application pipeline from discovery to offer.
-
-### `career-report.png`
-
-**Shows:** Weekly insights, trending skills chart or list, learning recommendations.
-**Caption:** Career report with learning signals.
+Light mode is captured from `pages/light-mode.html` (dashboard HTML with light CSS overrides).
 
 ---
 
-## Architecture — `docs/images/architecture.png`
+## Website sync
 
-| Property | Value |
-|----------|-------|
-| **Purpose** | System architecture diagram for README and docs |
-| **Resolution** | 1600 × 1000 px |
-| **Format** | PNG or SVG |
-| **Style** | Clean boxes-and-arrows, dark background, labeled services |
-| **Content** | User → Next.js Frontend → FastAPI Backend → PostgreSQL / Redis / Celery Workers → Ollama / Playwright / Job Sources. Arrows for data flow. |
-| **Where used** | README Architecture section, docs/ARCHITECTURE.md |
+PNGs used by the product gallery are copied into:
 
----
+`../siliconroots.github.io/assets/screenshots/`
 
-## Generation tips (AI or design tools)
-
-1. Capture screenshots from `localhost:3000` running in Docker (1440×900 viewport recommended)
-2. Use consistent 1440×900 viewport in browser dev tools
-3. Apply subtle outer shadow and rounded corners for README polish
-4. Optimize PNGs with `pngquant` or `optipng` (target < 500 KB each)
-5. For hero and social preview, composite screenshot into branded template in Figma
-
----
-
-## File checklist before launch
-
-- [ ] `assets/images/hero.png`
-- [ ] `assets/images/social-preview.png`
-- [ ] `assets/images/demo.gif`
-- [ ] All 11 screenshot PNGs
-- [ ] `docs/images/architecture.png`
-- [ ] GitHub social preview configured to `assets/images/social-preview.png`
+The HirePilot section on [products.html](https://siliconroots.github.io/products.html#hirepilot) uses the same filenames as this repository.

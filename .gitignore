@@ -8,3 +8,12 @@ node_modules/
 data/
 !data/.gitkeep
 postgres_data/
+
+# TypeScript / Next build cache
+*.tsbuildinfo
+
+# Marketing screenshot intermediates (canonical assets live in assets/images/)
+scripts/marketing-shots/out/
+scripts/marketing-shots/live/
+scripts/marketing-shots/pages/
+scripts/marketing-shots/__pycache__/

@@ -2,103 +2,259 @@
 @tailwind components;
 @tailwind utilities;
 
-:root,
-html.dark {
-  color-scheme: dark;
-  --hp-bg: #06070a;
-  --hp-bg-accent-1: rgba(29, 78, 216, 0.18);
-  --hp-bg-accent-2: rgba(125, 92, 255, 0.12);
-  --hp-text: #f8fafc;
-  --hp-text-secondary: #cbd5e1;
-  --hp-text-muted: #94a3b8;
-  --hp-text-faint: #64748b;
-  --hp-surface: rgba(255, 255, 255, 0.045);
-  --hp-surface-strong: rgba(0, 0, 0, 0.2);
-  --hp-surface-input: rgba(0, 0, 0, 0.3);
-  --hp-border: rgba(255, 255, 255, 0.1);
-  --hp-accent: #3b82f6;
-  --hp-accent-hover: #60a5fa;
-  --hp-accent-soft: rgba(59, 130, 246, 0.12);
-  --hp-accent-text: #bfdbfe;
-  --hp-success-soft: rgba(16, 185, 129, 0.12);
-  --hp-success-text: #a7f3d0;
-  --hp-warning-soft: rgba(245, 158, 11, 0.12);
-  --hp-warning-text: #fde68a;
-  --hp-shadow: rgba(30, 58, 138, 0.2);
+/* SiliconRoots shared theme — aligned with StackPilot */
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-section: 2rem;
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.25rem;
+
+    --color-surface: #f1f5f9;
+    --color-surface-raised: #ffffff;
+    --color-surface-overlay: #f8fafc;
+    --color-surface-border: #e2e8f0;
+    --color-text: #0f172a;
+    --color-text-muted: #475569;
+    --color-text-subtle: #94a3b8;
+    --color-accent: #007bff;
+    --color-accent-light: #00c2ff;
+    --color-accent-soft: #eff6ff;
+    --color-accent-border: #bfdbfe;
+    --color-hover: #f1f5f9;
+    --color-hover-strong: #e2e8f0;
+    --color-chip: #f1f5f9;
+    --color-ring-subtle: #e2e8f0;
+    --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.04);
+    --shadow-md: 0 4px 12px rgb(15 23 42 / 0.08);
+    --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05), 0 4px 16px rgb(15 23 42 / 0.06);
+    --shadow-glow: 0 4px 20px rgb(0 123 255 / 0.12);
+
+    /* HirePilot aliases (backward compatible) */
+    --hp-bg: var(--color-surface);
+    --hp-bg-accent-1: rgba(0, 123, 255, 0.1);
+    --hp-bg-accent-2: rgba(0, 194, 255, 0.08);
+    --hp-text: var(--color-text);
+    --hp-text-secondary: #334155;
+    --hp-text-muted: var(--color-text-muted);
+    --hp-text-faint: var(--color-text-subtle);
+    --hp-surface: rgba(255, 255, 255, 0.92);
+    --hp-surface-strong: #f1f5f9;
+    --hp-surface-input: #ffffff;
+    --hp-border: rgba(15, 23, 42, 0.1);
+    --hp-accent: #007bff;
+    --hp-accent-hover: #0056b3;
+    --hp-accent-soft: var(--color-accent-soft);
+    --hp-accent-text: #0056b3;
+    --hp-success-soft: rgba(16, 185, 129, 0.12);
+    --hp-success-text: #047857;
+    --hp-warning-soft: rgba(245, 158, 11, 0.15);
+    --hp-warning-text: #b45309;
+    --hp-shadow: rgba(15, 23, 42, 0.08);
+  }
+
+  html.dark,
+  .dark {
+    color-scheme: dark;
+    --color-surface: #0a0e17;
+    --color-surface-raised: #0f1520;
+    --color-surface-overlay: #141c2b;
+    --color-surface-border: #1e2a3d;
+    --color-text: #f1f5f9;
+    --color-text-muted: #9ca3af;
+    --color-text-subtle: #6b7280;
+    --color-accent: #007bff;
+    --color-accent-light: #00c2ff;
+    --color-accent-soft: rgb(0 123 255 / 0.1);
+    --color-accent-border: rgb(0 123 255 / 0.2);
+    --color-hover: rgb(255 255 255 / 0.05);
+    --color-hover-strong: rgb(255 255 255 / 0.08);
+    --color-chip: rgb(255 255 255 / 0.05);
+    --color-ring-subtle: rgb(255 255 255 / 0.1);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.2);
+    --shadow-md: 0 4px 16px rgb(0 0 0 / 0.35);
+    --shadow-card: 0 4px 24px rgb(0 0 0 / 0.4);
+    --shadow-glow: 0 0 24px rgba(0, 123, 255, 0.2);
+
+    --hp-bg: var(--color-surface);
+    --hp-bg-accent-1: rgba(0, 123, 255, 0.14);
+    --hp-bg-accent-2: rgba(0, 194, 255, 0.08);
+    --hp-text: var(--color-text);
+    --hp-text-secondary: #cbd5e1;
+    --hp-text-muted: var(--color-text-muted);
+    --hp-text-faint: var(--color-text-subtle);
+    --hp-surface: rgba(255, 255, 255, 0.045);
+    --hp-surface-strong: rgba(0, 0, 0, 0.28);
+    --hp-surface-input: rgba(0, 0, 0, 0.35);
+    --hp-border: rgba(255, 255, 255, 0.1);
+    --hp-accent: #007bff;
+    --hp-accent-hover: #00c2ff;
+    --hp-accent-soft: var(--color-accent-soft);
+    --hp-accent-text: #bfdbfe;
+    --hp-success-soft: rgba(16, 185, 129, 0.12);
+    --hp-success-text: #a7f3d0;
+    --hp-warning-soft: rgba(245, 158, 11, 0.12);
+    --hp-warning-text: #fde68a;
+    --hp-shadow: rgba(0, 123, 255, 0.2);
+  }
+
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    @apply min-h-screen font-sans transition-colors duration-200;
+  }
+
+  html.dark body,
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 90% 60% at 50% -30%, rgba(0, 123, 255, 0.12), transparent 55%),
+      radial-gradient(ellipse 50% 40% at 100% 0%, rgba(0, 194, 255, 0.06), transparent 50%),
+      radial-gradient(ellipse 40% 30% at 0% 100%, rgba(99, 102, 241, 0.05), transparent 50%);
+  }
 }
 
-html.light {
-  color-scheme: light;
-  --hp-bg: #f8fafc;
-  --hp-bg-accent-1: rgba(29, 78, 216, 0.1);
-  --hp-bg-accent-2: rgba(125, 92, 255, 0.08);
-  --hp-text: #0f172a;
-  --hp-text-secondary: #334155;
-  --hp-text-muted: #475569;
-  --hp-text-faint: #64748b;
-  --hp-surface: rgba(255, 255, 255, 0.92);
-  --hp-surface-strong: #f1f5f9;
-  --hp-surface-input: #ffffff;
-  --hp-border: rgba(15, 23, 42, 0.1);
-  --hp-accent: #2563eb;
-  --hp-accent-hover: #1d4ed8;
-  --hp-accent-soft: rgba(37, 99, 235, 0.1);
-  --hp-accent-text: #1d4ed8;
-  --hp-success-soft: rgba(16, 185, 129, 0.12);
-  --hp-success-text: #047857;
-  --hp-warning-soft: rgba(245, 158, 11, 0.15);
-  --hp-warning-text: #b45309;
-  --hp-shadow: rgba(15, 23, 42, 0.08);
-}
-
-body {
-  background:
-    radial-gradient(circle at top left, var(--hp-bg-accent-1), transparent 30rem),
-    radial-gradient(circle at top right, var(--hp-bg-accent-2), transparent 28rem),
-    var(--hp-bg);
-  color: var(--hp-text);
-  transition: background-color 0.2s ease, color 0.2s ease;
+@layer utilities {
+  .text-foreground {
+    color: var(--color-text);
+  }
+  .text-muted {
+    color: var(--color-text-muted);
+  }
+  .text-subtle {
+    color: var(--color-text-subtle);
+  }
 }
 
 @layer components {
+  .glass-card {
+    border-radius: var(--radius-xl);
+    @apply border border-surface-border;
+    background-color: var(--color-surface-raised);
+    box-shadow: var(--shadow-card);
+  }
+
+  html.dark .glass-card,
+  .dark .glass-card {
+    @apply backdrop-blur-xl;
+    background-image: linear-gradient(
+      135deg,
+      rgba(0, 123, 255, 0.08) 0%,
+      rgba(0, 194, 255, 0.04) 50%,
+      transparent 100%
+    );
+  }
+
+  .panel-raised {
+    border-radius: var(--radius-2xl);
+    @apply border border-surface-border p-6;
+    background-color: var(--color-surface-raised);
+    box-shadow: var(--shadow-card);
+  }
+
+  html.dark .panel-raised,
+  .dark .panel-raised {
+    @apply backdrop-blur-xl;
+    background-image: linear-gradient(
+      135deg,
+      rgba(0, 123, 255, 0.07) 0%,
+      rgba(0, 194, 255, 0.03) 100%
+    );
+  }
+
+  .glow-border {
+    @apply border border-accent/20;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .icon-well {
+    background-color: var(--color-accent-soft);
+    color: #007bff;
+    box-shadow: inset 0 0 0 1px var(--color-accent-border);
+  }
+
+  html.dark .icon-well,
+  .dark .icon-well {
+    color: var(--color-accent-light);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+
+  .btn-primary {
+    @apply rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-accent-dark;
+  }
+
+  .btn-secondary {
+    @apply rounded-xl border border-surface-border bg-[var(--color-surface-overlay)] px-4 py-2.5 text-sm font-medium text-foreground transition hover:bg-[var(--color-hover)];
+  }
+
+  .btn-danger {
+    @apply rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-500;
+  }
+
+  .btn-ghost {
+    @apply rounded-xl px-3 py-2 text-sm font-medium text-muted transition hover:bg-[var(--color-hover)] hover:text-foreground;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-surface-border bg-[var(--color-surface-overlay)] px-3 py-2 text-sm text-foreground outline-none transition placeholder:text-subtle focus:border-accent focus:ring-2 focus:ring-accent/20;
+  }
+
+  /* Legacy HirePilot helpers — map onto SiliconRoots surfaces */
   .hp-page {
-    @apply mx-auto min-h-screen max-w-7xl px-6 py-8 text-hp-text lg:px-8;
+    @apply mx-auto min-h-screen max-w-7xl px-4 py-6 text-foreground sm:px-6 lg:px-8 lg:py-8;
   }
 
   .hp-nav {
-    @apply mb-10 flex items-center justify-between rounded-full border border-hp-border bg-hp-surface px-5 py-3 backdrop-blur;
+    @apply mb-8 flex items-center justify-between gap-3 rounded-2xl border border-surface-border bg-[var(--color-surface-raised)] px-4 py-3 shadow-sm backdrop-blur sm:rounded-full sm:px-5;
+  }
+
+  html.dark .hp-nav,
+  .dark .hp-nav {
+    @apply backdrop-blur-xl;
   }
 
   .hp-panel {
-    @apply rounded-[2rem] border border-hp-border bg-hp-surface backdrop-blur;
+    @apply rounded-2xl border border-surface-border bg-[var(--color-surface-raised)] backdrop-blur;
   }
 
   .hp-panel-inner {
-    @apply rounded-[2rem] border border-hp-border bg-hp-surface p-6 backdrop-blur;
+    @apply rounded-2xl border border-surface-border bg-[var(--color-surface-raised)] p-6 backdrop-blur;
   }
 
   .hp-card {
-    @apply rounded-3xl border border-hp-border bg-hp-surface-strong;
+    @apply rounded-2xl border border-surface-border bg-[var(--color-surface-overlay)];
   }
 
   .hp-card-sm {
-    @apply rounded-2xl border border-hp-border bg-hp-surface-strong;
+    @apply rounded-xl border border-surface-border bg-[var(--color-surface-overlay)];
   }
 
   .hp-input {
-    @apply w-full rounded-xl border border-hp-border bg-hp-surface-input px-3 py-2 text-sm text-hp-text outline-none transition placeholder:text-hp-faint focus:border-hp-accent focus:ring-2 focus:ring-hp-accent-soft;
+    @apply input-field;
   }
 
   .hp-btn-primary {
-    @apply inline-flex items-center justify-center rounded-2xl bg-hp-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-hp-accent-hover disabled:cursor-not-allowed disabled:opacity-60;
+    @apply btn-primary inline-flex items-center justify-center disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .hp-btn-secondary {
-    @apply inline-flex items-center justify-center rounded-2xl border border-hp-border bg-hp-surface-strong px-4 py-2.5 text-sm font-medium text-hp-text transition hover:bg-hp-surface;
+    @apply btn-secondary inline-flex items-center justify-center;
   }
 
   .hp-badge-accent {
-    @apply rounded-full border border-hp-border bg-hp-accent-soft px-2.5 py-0.5 text-xs text-hp-accent-text;
+    @apply rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-xs text-accent-light;
   }
 
   .hp-badge-success {
@@ -110,10 +266,10 @@ body {
   }
 
   .hp-label {
-    @apply text-xs uppercase tracking-[0.18em] text-hp-faint;
+    @apply text-xs uppercase tracking-[0.18em] text-subtle;
   }
 
   .hp-muted {
-    @apply text-sm text-hp-muted;
+    @apply text-sm text-muted;
   }
 }
